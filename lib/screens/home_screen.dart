@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
 
-import '../providers/counter_provider.dart';
+import 'package:mesook_mobile/providers/auth_provider.dart';
+import 'package:mesook_mobile/providers/counter_provider.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.title});
@@ -12,22 +13,28 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final counter = context.watch<CounterProvider>().counter;
+    final auth = context.watch<AuthProvider>();
 
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(title),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: () => context.read<CounterProvider>().reset(),
-          ),
+          if (auth.user != null)
+            IconButton(
+              icon: const Icon(Icons.logout),
+              tooltip: 'Sign out',
+              onPressed: () => context.read<AuthProvider>().signOut(),
+            ),
         ],
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            if (auth.user != null)
+              Text('Signed in as ${auth.user!.email ?? 'unknown'}'),
+            const SizedBox(height: 12),
             const Text('You have pushed the button this many times:'),
             Text(
               '$counter',

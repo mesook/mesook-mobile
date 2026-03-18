@@ -44,6 +44,32 @@ lib/
 4. Run tests: `flutter test`
 5. Analyze code: `flutter analyze`
 
+## Firebase Authentication (Setup Required)
+
+This project includes Firebase Auth integration, but requires Firebase configuration files to be present for each platform.
+
+### Android
+1. Create a Firebase project in the [Firebase Console](https://console.firebase.google.com/)
+2. Add an Android app and download `google-services.json`
+3. Place `google-services.json` in `android/app/`
+
+### iOS/macOS
+1. Add an iOS app in Firebase and download `GoogleService-Info.plist`
+2. Place it in `ios/Runner/` and `macos/Runner/` as required
+
+### Web
+1. Add a Web app in Firebase and follow the configuration steps
+2. Add the config options to `web/index.html` or use the FlutterFire CLI
+
+### FlutterFire CLI (recommended)
+Run:
+
+```sh
+flutterfire configure
+```
+
+Then rebuild the app.
+
 ## Environment Variables
 
 Set environment variables for different builds:
