@@ -1,4 +1,4 @@
-package com.example.flutter_learning_app
+package com.example.mesook_mobile
 
 import io.flutter.embedding.android.FlutterActivity
 

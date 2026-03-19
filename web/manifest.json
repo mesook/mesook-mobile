@@ -1,6 +1,6 @@
 {
-    "name": "flutter_learning_app",
-    "short_name": "flutter_learning_app",
+    "name": "mesook_mobile",
+    "short_name": "mesook_mobile",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
