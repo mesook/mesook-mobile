@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
-import 'package:mesook_mobile/providers/auth_provider.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.title});
@@ -76,7 +73,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
     const backgroundTop = Color(0xFFFFFCFF);
     const backgroundBottom = Color(0xFFF5F0FF);
     const titleColor = Color(0xFF3D2A63);
@@ -84,102 +80,80 @@ class HomeScreen extends StatelessWidget {
     const surfaceColor = Colors.white;
     const borderColor = Color(0xFFEADCFD);
 
-    return Scaffold(
-      backgroundColor: backgroundTop,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        title: Text(
-          title,
-          style: const TextStyle(
-            color: titleColor,
-            fontWeight: FontWeight.w800,
-          ),
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [backgroundTop, backgroundBottom],
         ),
-        actions: [
-          if (auth.status == AuthStatus.authenticated)
-            IconButton(
-              icon: const Icon(Icons.logout_rounded, color: titleColor),
-              tooltip: 'Sign out',
-              onPressed: () => context.read<AuthProvider>().signOut(),
-            ),
-        ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [backgroundTop, backgroundBottom],
-          ),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _ProfileCard(
-                  titleColor: titleColor,
-                  bodyColor: bodyColor,
-                  surfaceColor: surfaceColor,
-                  borderColor: borderColor,
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _ProfileCard(
+                titleColor: titleColor,
+                bodyColor: bodyColor,
+                surfaceColor: surfaceColor,
+                borderColor: borderColor,
+              ),
+              const SizedBox(height: 24),
+              _SectionHeader(
+                title: 'เมนูบริหาร',
+                subtitle: 'เครื่องมือสำหรับจัดการข้อมูลและการดูแลประจำวัน',
+                titleColor: titleColor,
+                bodyColor: bodyColor,
+              ),
+              const SizedBox(height: 16),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: _menuItems.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 14,
+                  mainAxisSpacing: 14,
+                  childAspectRatio: 0.9,
                 ),
-                const SizedBox(height: 24),
-                _SectionHeader(
-                  title: 'เมนูบริหาร',
-                  subtitle: 'เครื่องมือสำหรับจัดการข้อมูลและการดูแลประจำวัน',
-                  titleColor: titleColor,
-                  bodyColor: bodyColor,
-                ),
-                const SizedBox(height: 16),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: _menuItems.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: 14,
-                    mainAxisSpacing: 14,
-                    childAspectRatio: 0.9,
-                  ),
-                  itemBuilder: (context, index) {
-                    final item = _menuItems[index];
-                    return _MenuButton(
-                      item: item,
-                      titleColor: titleColor,
-                      surfaceColor: surfaceColor,
-                      borderColor: borderColor,
-                    );
-                  },
-                ),
-                const SizedBox(height: 28),
-                _SectionHeader(
-                  title: 'ประกาศข่าวสาร',
-                  subtitle: 'อัปเดตล่าสุดสำหรับสมาชิกและผู้ดูแล',
-                  titleColor: titleColor,
-                  bodyColor: bodyColor,
-                ),
-                const SizedBox(height: 16),
-                ...List.generate(_announcements.length, (index) {
-                  final item = _announcements[index];
-                  return Padding(
-                    padding: EdgeInsets.only(
-                      bottom: index == _announcements.length - 1 ? 0 : 14,
-                    ),
-                    child: _AnnouncementCard(
-                      item: item,
-                      index: index,
-                      titleColor: titleColor,
-                      bodyColor: bodyColor,
-                      borderColor: borderColor,
-                    ),
+                itemBuilder: (context, index) {
+                  final item = _menuItems[index];
+                  return _MenuButton(
+                    item: item,
+                    titleColor: titleColor,
+                    surfaceColor: surfaceColor,
+                    borderColor: borderColor,
                   );
-                }),
-              ],
-            ),
+                },
+              ),
+              const SizedBox(height: 28),
+              _SectionHeader(
+                title: 'ประกาศข่าวสาร',
+                subtitle: 'อัปเดตล่าสุดสำหรับสมาชิกและผู้ดูแล',
+                titleColor: titleColor,
+                bodyColor: bodyColor,
+              ),
+              const SizedBox(height: 16),
+              ...List.generate(_announcements.length, (index) {
+                final item = _announcements[index];
+                return Padding(
+                  padding: EdgeInsets.only(
+                    bottom: index == _announcements.length - 1 ? 0 : 14,
+                  ),
+                  child: _AnnouncementCard(
+                    item: item,
+                    index: index,
+                    titleColor: titleColor,
+                    bodyColor: bodyColor,
+                    borderColor: borderColor,
+                  ),
+                );
+              }),
+            ],
           ),
         ),
       ),

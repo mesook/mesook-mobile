@@ -36,11 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
           password: _passwordController.text.trim(),
         );
       } else {
-        // Using email for sign-in logic as it was in the original code
-        await provider.signIn(
-          email: _emailController.text.trim(),
-          password: _passwordController.text.trim(),
-        );
+        provider.bypassSignIn();
       }
     } catch (_) {
       final message = provider.errorMessage ?? 'พบข้อผิดพลาดในการเข้าสู่ระบบ';

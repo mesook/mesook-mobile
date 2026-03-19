@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 
 import 'package:mesook_mobile/providers/auth_provider.dart';
 import 'package:mesook_mobile/providers/counter_provider.dart';
-import 'package:mesook_mobile/screens/home_screen.dart';
+import 'package:mesook_mobile/screens/app_shell.dart';
 import 'package:mesook_mobile/screens/login_screen.dart';
 
 final logger = Logger();
@@ -83,7 +83,7 @@ class RootScreen extends StatelessWidget {
       case AuthStatus.loading:
         return const Scaffold(body: Center(child: CircularProgressIndicator()));
       case AuthStatus.authenticated:
-        return const HomeScreen(title: 'Mesook Home');
+        return const AppShell();
       case AuthStatus.unauthenticated:
         return const LoginScreen();
       case AuthStatus.initial:
